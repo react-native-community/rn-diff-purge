@@ -1,0 +1,96 @@
+diff --git a/RnDiffApp/README.md b/RnDiffApp/README.md
+index 3e2c3f8505..478d278f21 100644
+--- a/RnDiffApp/README.md
++++ b/RnDiffApp/README.md
+@@ -34,30 +34,46 @@ yarn android
+ 
+ ### iOS
+ 
+-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
++New apps use Swift Package Manager (SPM) for iOS dependencies. `init` sets this up for you, so you do not need CocoaPods or `pod install`.
+ 
+-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
++```sh
++# Using npm
++npm run ios
++
++# OR using Yarn
++yarn ios
++```
++
++When you add or remove a native library, the next iOS build picks up the change. To refresh the Swift Package Manager setup by hand, run:
+ 
+ ```sh
+-bundle install
++npx react-native spm update
+ ```
+ 
+-Then, and every time you update your native dependencies, run:
++If `init` printed a warning that the Swift Package Manager setup failed, run this command in the project folder, then try again:
+ 
+ ```sh
+-bundle exec pod install
++npx react-native spm add --deintegrate
+ ```
+ 
+-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
++#### Using CocoaPods instead
++
++To create a new app with CocoaPods, add `--skip-spm` to the `init` command:
+ 
+ ```sh
+-# Using npm
+-npm run ios
++npx @react-native-community/cli@latest init MyApp --skip-spm
++```
+ 
+-# OR using Yarn
+-yarn ios
++To switch an existing app from Swift Package Manager to CocoaPods, run:
++
++```sh
++npx react-native spm deinit
++bundle install
++cd ios && bundle exec pod install
+ ```
+ 
++With CocoaPods, run `bundle exec pod install` again each time you update your native dependencies. For more information, see the [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
++
+ If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+ 
+ This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+diff --git a/RnDiffApp/package.json b/RnDiffApp/package.json
+index 483aa3dc43..4642350e09 100644
+--- a/RnDiffApp/package.json
++++ b/RnDiffApp/package.json
+@@ -12,21 +12,21 @@
+   },
+   "dependencies": {
+     "react": "19.3.0",
+-    "react-native": "0.89.0-rc.2",
+-    "@react-native/new-app-screen": "0.89.0-rc.2",
++    "react-native": "0.89.0-rc.5",
++    "@react-native/new-app-screen": "0.89.0-rc.5",
+     "react-native-safe-area-context": "^5.5.2"
+   },
+   "devDependencies": {
+     "@babel/core": "^7.25.2",
+     "@babel/preset-env": "^7.25.3",
+     "@babel/runtime": "^7.25.0",
+-    "@react-native-community/cli": "21.0.0-alpha.1",
+-    "@react-native/babel-preset": "0.89.0-rc.2",
+-    "@react-native/community-cli-plugin": "0.89.0-rc.2",
+-    "@react-native/eslint-config": "0.89.0-rc.2",
+-    "@react-native/jest-preset": "0.89.0-rc.2",
+-    "@react-native/metro-config": "0.89.0-rc.2",
+-    "@react-native/typescript-config": "0.89.0-rc.2",
++    "@react-native-community/cli": "21.1.1",
++    "@react-native/babel-preset": "0.89.0-rc.5",
++    "@react-native/community-cli-plugin": "0.89.0-rc.5",
++    "@react-native/eslint-config": "0.89.0-rc.5",
++    "@react-native/jest-preset": "0.89.0-rc.5",
++    "@react-native/metro-config": "0.89.0-rc.5",
++    "@react-native/typescript-config": "0.89.0-rc.5",
+     "@types/jest": "^29.5.13",
+     "@types/react": "^19.2.0",
+     "@types/react-test-renderer": "^19.1.0",
